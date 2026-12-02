@@ -1,0 +1,3 @@
+tab User qui contient user_id, admin en boolean, meillaur_score, meillaur_temps(int), name, password
+seconnd tab games party_id, nombre_erreur, score, temp, nom_des_language_trouver
+troisieme tab language contenant 25 language dont html · javascript · css · python · java · bash · powershell · php · typescript · c · objective-c · ruby · go · assembly · swift · kotlin · r · vba · scala · rust · dart · elixir · clojure · webassembly · sql
