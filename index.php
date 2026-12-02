@@ -1,5 +1,6 @@
 <?php
-require 'conexion.php';
+require 'connexion.php';
+require 'Language.php';
 
-$pdo->query('SELECT 1');
-?>
+$language = new Language($pdo);
+print_r($language->getAll());
