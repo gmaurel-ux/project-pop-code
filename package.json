@@ -7,6 +7,20 @@
   },
   "dependencies": {
     "dotenv": "^16.4.5",
-    "express": "^5.0.0"
-  }
+    "express": "^5.3.0"
+  },
+  "description": "1. Cloner le dépôt\r 2. Installer les dépendances : `npm install`\r 3. Copier `.env.example` vers `.env` et ajuster les variables si nécessaire",
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmaurel-ux/project-pop-code.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gmaurel-ux/project-pop-code/issues"
+  },
+  "homepage": "https://github.com/gmaurel-ux/project-pop-code#readme"
 }
