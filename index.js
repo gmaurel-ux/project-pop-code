@@ -3,68 +3,65 @@ const languages = require("./languages");
 
 const app = express();
 
-// chercher tout
-app.get("/langages", (requete, reponse) => {
-  reponse.json(languages);
+app.use(express.json());
+app.use(
+  "/assets/language",
+  express.static(path.join(__dirname, "assets/language")),
+);
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "langages_game",
+  waitForConnections: true,
+  connectionLimit: 10,
 });
 
-// chercher par noom
-app.get("/langages/:nom", (requete, reponse) => {
-  const nomCherche = requete.params.nom.toLowerCase();
-
-  const langage = languages.find((l) => l.name.toLowerCase() === nomCherche);
-
-  if (!langage) {
-    reponse.status(404).send("Langage introuvable");
-  } else {
-    reponse.json(langage);
-  }
+app.get("/", (req, res) => {
+  res.send("Serveur Express opérationnel !");
 });
 
-// ajouter
-app.post("/langages/:nom", (requete, reponse) => {
-  const nom = requete.params.nom;
-
-  const existeDeja = languages.find(
-    (l) => l.name.toLowerCase() === nom.toLowerCase(),
+// Source de vérité : liste des langages + SVG (utilisée par le PHP pour l'injection SQL)
+app.get("/api/languages", (req, res) => {
+  res.json(
+    languages.map((lang) => ({
+      name: lang.name,
+      svgUrl: `/assets/language/${lang.svg}`,
+    })),
   );
+});
+const langage = languages.find((l) => l.name.toLowerCase() === nomCherche);
 
-  if (existeDeja) {
-    reponse.status(409).send("Ce langage existe déjà");
-  } else {
-    languages.push({ name: nom, svg: nom + ".svg" });
-    reponse.status(201).send("Langage ajouté");
+if (!langage) {
+  reponse.status(404).send("Langage introuvable");
+} else {
+  reponse.json(langage);
+}
+res.json({ name: lang.name, svgUrl: `/assets/language/${lang.svg}` });
+
+// Vérifie l'état de la table SQL `language`
+app.get("/api/db/status", async (req, res) => {
+  try {
+    const [rows] = await pool.execute("SELECT COUNT(*) AS total FROM language");
+    res.json({ connected: true, total: rows[0].total });
+  } catch (err) {
+    res.json({ connected: false, error: err.message });
   }
 });
 
-// modifier
-app.put("/langages/:ancienNom/:nouveauNom", (requete, reponse) => {
-  const nomCherche = requete.params.ancienNom.toLowerCase();
-
-  const langage = languages.find((l) => l.name.toLowerCase() === nomCherche);
-
-  if (!langage) {
-    reponse.status(404).send("Langage introuvable");
-  } else {
-    langage.name = requete.params.nouveauNom;
-    reponse.send("Langage modifié");
+// Liste le contenu réel de la table SQL `language`
+app.get("/api/db/languages", async (req, res) => {
+  try {
+    const [rows] = await pool.execute(
+      "SELECT language_id, name FROM language ORDER BY name",
+    );
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
-// suprimer
-app.delete("/langages/:nom", (requete, reponse) => {
-  const nomCherche = requete.params.nom.toLowerCase();
-
-  const position = languages.findIndex(
-    (l) => l.name.toLowerCase() === nomCherche,
-  );
-
-  if (position === -1) {
-    reponse.status(404).send("Langage introuvable");
-  } else {
-    languages.splice(position, 1);
-    reponse.send("Langage supprimé");
-  }
+app.listen(PORT, () => {
+  console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
-
-app.listen(3000, () => console.log("Serveur sur http://localhost:3000"));
