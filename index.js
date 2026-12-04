@@ -1,36 +1,70 @@
-require('dotenv').config();
-const express = require('express');
-const path = require('path');
-const languages = require('./languages');
+const express = require("express");
+const languages = require("./languages");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use('/assets/language', express.static(path.join(__dirname, 'assets/language')));
-
-app.get('/', (req, res) => {
-  res.send('Serveur Express opérationnel !');
+// chercher tout
+app.get("/langages", (requete, reponse) => {
+  reponse.json(languages);
 });
 
-app.get('/api/languages', (req, res) => {
-  res.json(languages.map(lang => ({
-    name: lang.name,
-    svgUrl: `/assets/language/${lang.svg}`
-  })));
-});
+// chercher par noom
+app.get("/langages/:nom", (requete, reponse) => {
+  const nomCherche = requete.params.nom.toLowerCase();
 
-app.get('/api/languages/:name', (req, res) => {
-  const lang = languages.find(l => l.name === req.params.name);
-  if (!lang) {
-    return res.status(404).json({ error: 'Language not found' });
+  const langage = languages.find((l) => l.name.toLowerCase() === nomCherche);
+
+  if (!langage) {
+    reponse.status(404).send("Langage introuvable");
+  } else {
+    reponse.json(langage);
   }
-  res.json({
-    name: lang.name,
-    svgUrl: `/assets/language/${lang.svg}`
-  });
 });
 
-app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+// ajouter
+app.post("/langages/:nom", (requete, reponse) => {
+  const nom = requete.params.nom;
+
+  const existeDeja = languages.find(
+    (l) => l.name.toLowerCase() === nom.toLowerCase(),
+  );
+
+  if (existeDeja) {
+    reponse.status(409).send("Ce langage existe déjà");
+  } else {
+    languages.push({ name: nom, svg: nom + ".svg" });
+    reponse.status(201).send("Langage ajouté");
+  }
 });
+
+// modifier
+app.put("/langages/:ancienNom/:nouveauNom", (requete, reponse) => {
+  const nomCherche = requete.params.ancienNom.toLowerCase();
+
+  const langage = languages.find((l) => l.name.toLowerCase() === nomCherche);
+
+  if (!langage) {
+    reponse.status(404).send("Langage introuvable");
+  } else {
+    langage.name = requete.params.nouveauNom;
+    reponse.send("Langage modifié");
+  }
+});
+
+// suprimer
+app.delete("/langages/:nom", (requete, reponse) => {
+  const nomCherche = requete.params.nom.toLowerCase();
+
+  const position = languages.findIndex(
+    (l) => l.name.toLowerCase() === nomCherche,
+  );
+
+  if (position === -1) {
+    reponse.status(404).send("Langage introuvable");
+  } else {
+    languages.splice(position, 1);
+    reponse.send("Langage supprimé");
+  }
+});
+
+app.listen(3000, () => console.log("Serveur sur http://localhost:3000"));
