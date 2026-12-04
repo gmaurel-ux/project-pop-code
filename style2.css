@@ -1,0 +1,115 @@
+body {
+   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+main {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;    
+  text-align: center;     
+}
+
+@font-face {
+  font-family: Space1 ;
+  src: url(/font/SpaceGrotesk-VariableFont_wght.ttf);
+}
+
+.font1 {
+    font-family:Space1;
+}
+
+.background {
+    background-image: url("/img/fond 1.png");
+}
+
+.img {
+   width: 250px;
+}
+
+.bColor1 {
+background-color:  #322F45;
+}
+
+.bColor2 {
+background-color:  #1D1A2E;
+}
+
+.bColor3 {
+background-color:  #FBA0FB;
+}
+
+.color1 {
+color:  #141123;
+}
+
+.color2 {
+color:  #40E1FC;
+}
+
+.color3 {
+color:  #B1CE42;
+}
+
+.color4 {
+color:  #D4C1D2;
+}
+
+.color5 {
+color:  #FFACA3;
+}
+
+.textSize1 {
+    font-size: 150px;
+}
+
+.textSize2 {
+    font-size: 15px;
+}
+
+.border1 {
+border: solid #504250 1px;
+}
+
+.border2 {
+border: solid #5DE6FF99 1px;
+}
+
+.borderR {
+    border-radius: 10px;
+}
+
+.marg0 {
+    margin: 0%;
+}
+
+.DFColum1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.centre {
+    margin: auto;
+    inset: 0;
+    max-height: 150vh;
+}
+
+.button1 {
+    background: none;
+    border: none;
+    width: 50%;
+}
+
+.button2 {
+    background-color: #FBA0FB;
+    border: none;
+    color: white;
+    width: 300px;
+}
+
+.textCentre {
+    text-align: center;
+}
