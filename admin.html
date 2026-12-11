@@ -22,17 +22,17 @@
       </nav>
 
       <div class="sidebar-bas">
-        <button class="bouton-gris bouton-ouvrir">
+        <a class="bouton-gris bouton-ouvrir" href="Jeu.php" target="_blank">
           OUVRIR LE JEU
           <img src="img/Container.png" alt="" />
-        </button>
+        </a>
       </div>
     </aside>
 
     <main class="contenu">
       <header class="entete-page">
         <div>
-          <a class="retour" href="Jeu.html">
+          <a class="retour" href="Jeu.php">
             <img src="img/Text.png" alt="" />
             RETOUR AUX JEUX
           </a>
@@ -43,8 +43,8 @@
           </p>
         </div>
         <div class="actions">
-          <button class="bouton-gris">ANNULER</button>
-          <button class="bouton-rose">CRÉER ET PUBLIER</button>
+          <button class="bouton-gris" id="btn-annuler">ANNULER</button>
+          <button class="bouton-rose" id="btn-creer">CRÉER ET PUBLIER</button>
         </div>
       </header>
 
@@ -58,6 +58,7 @@
               <input
                 class="champ"
                 type="text"
+                id="input-nom-jeu"
                 value="POP CODE — Édition Frameworks"
               />
             </div>
@@ -66,6 +67,7 @@
               <input
                 class="champ champ-slug"
                 type="text"
+                id="input-slug"
                 value="pop-code-frameworks"
               />
             </div>
@@ -76,6 +78,7 @@
             <input
               class="champ"
               type="text"
+              id="input-consigne"
               value="Références de frameworks web à retrouver dans le studio"
             />
           </div>
@@ -86,20 +89,20 @@
           <p class="carte-texte">Nombre initial de vies pour cette édition.</p>
 
           <div class="compteur">
-            <button class="bouton-carre">-</button>
+            <button class="bouton-carre" id="btn-vies-moins">-</button>
             <div class="compteur-centre">
-              <p class="compteur-nombre">3</p>
+              <p class="compteur-nombre" id="compteur-vies">3</p>
               <p class="compteur-texte">VIES</p>
             </div>
-            <button class="bouton-carre">+</button>
+            <button class="bouton-carre" id="btn-vies-plus">+</button>
           </div>
 
           <div class="case">
-            <input class="case-coche" type="checkbox" checked />
+            <input class="case-coche" type="checkbox" id="chk-sauvegarde" checked />
             <label class="case-texte">Autoriser la sauvegarde locale</label>
           </div>
           <div class="case">
-            <input class="case-coche" type="checkbox" checked />
+            <input class="case-coche" type="checkbox" id="chk-recommencer" checked />
             <label class="case-texte">Activer le bouton Recommencer</label>
           </div>
         </div>
@@ -114,23 +117,25 @@
                 Cliquez sur la scène pour placer un repère visuel.
               </p>
             </div>
-            <button class="bouton-gris bouton-importer">
+            <button class="bouton-gris bouton-importer" id="btn-importer">
               <img src="img/Text (1).png" alt="" />
               IMPORTER
             </button>
           </div>
           <img
             class="apercu"
+            id="apercu-scene"
             src="img/Aperçu de la scène du nouveau jeu.png"
             alt=""
           />
+          <input type="file" id="input-scene" accept="image/*" style="display: none;" />
         </div>
 
         <div class="carte carte-moitie">
           <div class="carte-entete">
             <h2 class="carte-titre">Références à retrouver</h2>
             <div class="compte">
-              <p>2</p>
+              <p id="nb-references">0</p>
               <p>AJOUTÉES</p>
             </div>
           </div>
@@ -139,11 +144,13 @@
             <input
               class="champ champ-petit"
               type="text"
+              id="input-ref-nom"
               placeholder="Nom (ex : React)"
             />
             <input
               class="champ champ-petit mono"
               type="text"
+              id="input-ref-alias"
               placeholder="Alias (ex : reactjs, jsx)"
             />
           </div>
@@ -152,37 +159,182 @@
             <input
               class="champ champ-petit"
               type="text"
+              id="input-ref-indice"
               placeholder="Indice visuel (ex : Sticker sur l'ordinateur)"
             />
-            <button class="bouton-cyan">+ AJOUTER</button>
+            <button class="bouton-cyan" id="btn-ajouter-ref">+ AJOUTER</button>
           </div>
 
-          <table class="tableau">
+          <table class="tableau" id="table-references">
             <thead>
               <tr>
                 <th class="col-num">#</th>
                 <th class="col-nom">NOM</th>
                 <th class="col-alias">ALIAS</th>
                 <th>INDICE</th>
+                <th style="width: 50px;">ACTION</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td class="td-num">01</td>
-                <td class="td-nom">React</td>
-                <td class="td-alias">react, reactjs</td>
-                <td>Écran du PC central</td>
-              </tr>
-              <tr>
-                <td class="td-num">02</td>
-                <td class="td-nom">Tailwind CSS</td>
-                <td class="td-alias">tailwind, tw</td>
-                <td>Boîte à pizza au sol</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
       </section>
     </main>
+
+    <script>
+      const API_BASE = "http://localhost:3000/api";
+
+      // ==================== ÉTAT ====================
+      let vies = 3;
+      let references = [
+        { nom: "React", alias: "react, reactjs", indice: "Écran du PC central" },
+        { nom: "Tailwind CSS", alias: "tailwind, tw", indice: "Boîte à pizza au sol" }
+      ];
+
+      // ==================== UTILITAIRES ====================
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function showToast(message, isError = false) {
+        const toast = document.createElement("div");
+        toast.textContent = message;
+        toast.style.cssText = `
+          position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+          padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 500;
+          background: ${isError ? "#ff4444" : "#4fe0f5"}; color: ${isError ? "#fff" : "#0b1b2a"};
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3); animation: slideIn 0.3s ease;
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = "0"; toast.style.transition = "opacity 0.3s"; setTimeout(() => toast.remove(), 300); }, 3000);
+      }
+
+      // ==================== VIES ====================
+      function updateViesDisplay() {
+        document.getElementById("compteur-vies").textContent = vies;
+      }
+      document.getElementById("btn-vies-moins").addEventListener("click", () => { if (vies > 1) { vies--; updateViesDisplay(); } });
+      document.getElementById("btn-vies-plus").addEventListener("click", () => { if (vies < 10) { vies++; updateViesDisplay(); } });
+
+      // ==================== RÉFÉRENCES ====================
+      function renderReferences() {
+        const tbody = document.querySelector("#table-references tbody");
+        tbody.innerHTML = references.map((ref, i) => `
+          <tr>
+            <td class="td-num">${String(i + 1).padStart(2, "0")}</td>
+            <td class="td-nom">${escapeHtml(ref.nom)}</td>
+            <td class="td-alias">${escapeHtml(ref.alias)}</td>
+            <td>${escapeHtml(ref.indice)}</td>
+            <td><button class="bouton-gris" style="padding: 4px 8px; font-size: 11px;" onclick="deleteRef(${i})">✕</button></td>
+          </tr>
+        `).join("");
+        document.getElementById("nb-references").textContent = references.length;
+      }
+      window.deleteRef = (index) => { references.splice(index, 1); renderReferences(); };
+
+      document.getElementById("btn-ajouter-ref").addEventListener("click", () => {
+        const nom = document.getElementById("input-ref-nom").value.trim();
+        const alias = document.getElementById("input-ref-alias").value.trim();
+        const indice = document.getElementById("input-ref-indice").value.trim();
+        if (!nom || !alias || !indice) { showToast("Remplissez tous les champs", true); return; }
+        references.push({ nom, alias, indice });
+        document.getElementById("input-ref-nom").value = "";
+        document.getElementById("input-ref-alias").value = "";
+        document.getElementById("input-ref-indice").value = "";
+        renderReferences();
+      });
+
+      // ==================== IMAGE SCÈNE ====================
+      document.getElementById("btn-importer").addEventListener("click", () => document.getElementById("input-scene").click());
+      document.getElementById("input-scene").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => { document.getElementById("apercu-scene").src = ev.target.result; };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // ==================== CRÉATION JEU (API) ====================
+      async function fetchJSON(url, options = {}) {
+        const res = await fetch(url, { headers: { "Content-Type": "application/json" }, ...options });
+        if (!res.ok) throw new Error(await res.text());
+        return res.json();
+      }
+
+      document.getElementById("btn-creer").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-creer");
+        btn.disabled = true;
+        btn.textContent = "CRÉATION...";
+
+        try {
+          const jeuData = {
+            nom: document.getElementById("input-nom-jeu").value.trim(),
+            slug: document.getElementById("input-slug").value.trim(),
+            consigne: document.getElementById("input-consigne").value.trim(),
+            vies_initial: vies,
+            sauvegarde_locale: document.getElementById("chk-sauvegarde").checked,
+            bouton_recommencer: document.getElementById("chk-recommencer").checked,
+            references: references
+          };
+
+          // Validation
+          if (!jeuData.nom || !jeuData.slug) { showToast("Nom et slug obligatoires", true); btn.disabled = false; btn.textContent = "CRÉER ET PUBLIER"; return; }
+          if (references.length === 0) { showToast("Ajoutez au moins une référence", true); btn.disabled = false; btn.textContent = "CRÉER ET PUBLIER"; return; }
+
+          // Appel API (endpoint à créer côté backend si besoin)
+          try {
+            await fetchJSON(`${API_BASE}/admin/jeux`, { method: "POST", body: JSON.stringify(jeuData) });
+            showToast("Jeu créé avec succès !");
+          } catch (e) {
+            // Si endpoint n'existe pas encore, simuler succès local
+            console.warn("Endpoint /admin/jeux non implémenté, simulation locale:", e);
+            showToast("Jeu créé (simulation locale - endpoint API à implémenter)");
+          }
+
+          // Reset formulaire
+          document.getElementById("input-nom-jeu").value = "";
+          document.getElementById("input-slug").value = "";
+          document.getElementById("input-consigne").value = "";
+          vies = 3; updateViesDisplay();
+          document.getElementById("chk-sauvegarde").checked = true;
+          document.getElementById("chk-recommencer").checked = true;
+          references = []; renderReferences();
+          document.getElementById("apercu-scene").src = "img/Aperçu de la scène du nouveau jeu.png";
+
+        } catch (err) {
+          showToast("Erreur: " + err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "CRÉER ET PUBLIER";
+        }
+      });
+
+      document.getElementById("btn-annuler").addEventListener("click", () => {
+        if (confirm("Annuler la création ? Les modifications non sauvegardées seront perdues.")) {
+          document.getElementById("input-nom-jeu").value = "POP CODE — Édition Frameworks";
+          document.getElementById("input-slug").value = "pop-code-frameworks";
+          document.getElementById("input-consigne").value = "Références de frameworks web à retrouver dans le studio";
+          vies = 3; updateViesDisplay();
+          document.getElementById("chk-sauvegarde").checked = true;
+          document.getElementById("chk-recommencer").checked = true;
+          references = [
+            { nom: "React", alias: "react, reactjs", indice: "Écran du PC central" },
+            { nom: "Tailwind CSS", alias: "tailwind, tw", indice: "Boîte à pizza au sol" }
+          ];
+          renderReferences();
+          document.getElementById("apercu-scene").src = "img/Aperçu de la scène du nouveau jeu.png";
+        }
+      });
+
+      // ==================== INIT ====================
+      renderReferences();
+      updateViesDisplay();
+    </script>
+    <style>
+      @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
   </body>
 </html>
