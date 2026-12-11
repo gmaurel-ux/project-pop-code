@@ -181,7 +181,7 @@ button {
   line-height: 21px;
 }
 
-<<<<<<< HEAD
+
 .button3 {
     background-color: #FBA0FB;
     color: #570067;
@@ -192,7 +192,6 @@ button {
 input[type="checkbox"] {
   accent-color: #FBA0FB;
 }
-=======
 .actions {
   display: flex;
   gap: 9px;
@@ -434,4 +433,3 @@ td {
   line-height: 17px;
   color: #5ee7f7;
 }
->>>>>>> 313baa9a2acca50e1f1f0b4042d44ccaa4004deb
