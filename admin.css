@@ -118,3 +118,7 @@ border-right: solid #504250 1px;
     border-radius: 10px;
     border: none;
 }
+
+input[type="checkbox"] {
+  accent-color: #FBA0FB;
+}

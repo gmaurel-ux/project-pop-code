@@ -1,0 +1,148 @@
+.font1 {
+    font-family:Space1;
+}
+
+.font2 {
+    font-family:Space2;
+}
+
+@font-face {
+  font-family: Space1 ;
+  src: url(/font/SpaceGrotesk-VariableFont_wght.ttf);
+}
+
+@font-face {
+  font-family: Space2 ;
+  src: url(/font/SpaceMono-Regular.ttf);
+}
+
+.bColor1 {
+background-color:  #322F45;
+}
+
+.bColor2 {
+background-color:  #1D1A2E;
+}
+
+.bColor3 {
+background-color:  #FBA0FB;
+}
+
+.bColor4 {
+background-color:  #141123;
+}
+
+.color1 {
+color:  #141123;
+}
+
+.color2 {
+color:  #40E1FC;
+}
+
+.color2 ::placeholder {
+color:  #40E1FC;
+}
+
+.color3 {
+color:  #B1CE42;
+}
+
+.color4 {
+color:  #D4C1D2;
+}
+
+.color5 {
+color:  #FFACA3;
+}
+
+.color6 {
+color:  #E5DEFF;
+}
+
+.color7 {
+color:  #570067;
+}
+
+.border1 {
+border: solid #504250 1px;
+}
+
+.border2 {
+border: solid #5DE6FF99 1px;
+}
+
+.border01 {
+border-right: solid #504250 1px;
+}
+
+.borderR {
+    border-radius: 10px;
+}
+
+.marg0 {
+    margin: 0%;
+}
+
+.DFcolum1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.DFrow1 {
+    display: flex;
+    flex-direction: row;
+}
+
+.button1 {
+    background: none;
+     border-radius: 10px;
+     border: none;
+}
+
+.button1 ::after{
+    background: #322F45;
+    border-radius: 10px;
+    color: #40E1FC;
+}
+
+.button2 {
+    border: solid #504250 1px;
+    border-radius: 10px;
+    background-color: #1D1A2E;
+}
+
+.button3 {
+    background-color: #FBA0FB;
+    color: #570067;
+    border-radius: 10px;
+    border: none;
+}
+
+.button4 {
+    border: solid #504250 1px;
+    border-radius: 5px;
+    background-color: #1D1A2E;
+}
+
+.button5 {
+    background: #322F45;
+    border-radius: 10px;
+    border: solid #504250 1px;
+}
+
+.button5 ::after{
+    background: #322F45;
+    border-radius: 10px;
+    border: solid #504250 1px;
+    color: #40E1FC;
+}
+
+.input1 {
+    background-color: #0E0B23;
+    border: solid #504250 1px;
+}
+
+input[type="checkbox"] {
+  accent-color: #FBA0FB;
+}
