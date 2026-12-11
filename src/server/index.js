@@ -6,9 +6,11 @@ const languages = require("./languages");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const PUBLIC_DIR = path.join(__dirname, "..", "..", "public");
 
 app.use(express.json());
-app.use("/assets/language", express.static(path.join(__dirname, "assets/language")));
+app.use(express.static(PUBLIC_DIR));
+app.use("/assets/language", express.static(path.join(PUBLIC_DIR, "assets", "language")));
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
@@ -20,10 +22,9 @@ const pool = mysql.createPool({
 });
 
 app.get("/", (req, res) => {
-  res.send("Serveur Express opérationnel !");
+  res.sendFile(path.join(PUBLIC_DIR, "index.php"));
 });
 
-// ==================== API LANGAGES (source de vérité) ====================
 app.get("/api/languages", (req, res) => {
   res.json(
     languages.map((lang) => ({
@@ -43,7 +44,6 @@ app.get("/api/languages/:name", (req, res) => {
 
 // ==================== API ADMIN ====================
 
-// GET /api/admin/parties - Liste toutes les parties avec infos joueur + filtres
 app.get("/api/admin/parties", async (req, res) => {
   try {
     const { user_id, min_score, max_score, limit = 50, offset = 0 } = req.query;
@@ -76,7 +76,6 @@ app.get("/api/admin/parties", async (req, res) => {
   }
 });
 
-// GET /api/admin/parties/:id - Détail d'une partie
 app.get("/api/admin/parties/:id", async (req, res) => {
   try {
     const [rows] = await pool.execute(
@@ -93,7 +92,6 @@ app.get("/api/admin/parties/:id", async (req, res) => {
   }
 });
 
-// GET /api/admin/users - Classement des joueurs avec stats
 app.get("/api/admin/users", async (req, res) => {
   try {
     const [rows] = await pool.execute(`
@@ -118,7 +116,6 @@ app.get("/api/admin/users", async (req, res) => {
   }
 });
 
-// GET /api/admin/users/:id - Détail d'un utilisateur + ses parties
 app.get("/api/admin/users/:id", async (req, res) => {
   try {
     const [userRows] = await pool.execute(
@@ -138,7 +135,6 @@ app.get("/api/admin/users/:id", async (req, res) => {
   }
 });
 
-// GET /api/admin/admins - Liste des administrateurs
 app.get("/api/admin/admins", async (req, res) => {
   try {
     const [rows] = await pool.execute(
@@ -150,7 +146,6 @@ app.get("/api/admin/admins", async (req, res) => {
   }
 });
 
-// GET /api/admin/jeux - Liste des éditions de jeu
 app.get("/api/admin/jeux", async (req, res) => {
   try {
     const [rows] = await pool.execute(`
@@ -163,7 +158,6 @@ app.get("/api/admin/jeux", async (req, res) => {
   }
 });
 
-// GET /api/admin/jeux/:id - Détail d'une édition avec ses références
 app.get("/api/admin/jeux/:id", async (req, res) => {
   try {
     const [jeuRows] = await pool.execute(
@@ -181,7 +175,6 @@ app.get("/api/admin/jeux/:id", async (req, res) => {
   }
 });
 
-// POST /api/admin/jeux - Créer une nouvelle édition de jeu
 app.post("/api/admin/jeux", async (req, res) => {
   const conn = await pool.getConnection();
   try {
@@ -225,7 +218,6 @@ app.post("/api/admin/jeux", async (req, res) => {
   }
 });
 
-// GET /api/admin/stats - Statistiques globales
 app.get("/api/admin/stats", async (req, res) => {
   try {
     const [[{ total_parties }]] = await pool.execute("SELECT COUNT(*) AS total_parties FROM partie");
@@ -248,7 +240,6 @@ app.get("/api/admin/stats", async (req, res) => {
   }
 });
 
-// ==================== API DB STATUS ====================
 app.get("/api/db/status", async (req, res) => {
   try {
     const [rows] = await pool.execute("SELECT COUNT(*) AS total FROM \`user\`");
