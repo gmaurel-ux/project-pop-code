@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html>
     <head>
@@ -164,3 +165,193 @@
         <script src="" async defer></script>
     </body>
 </html>
+=======
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>POP CODE - Créer un nouveau jeu</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="marque">
+        <img class="logo" src="img/Background+Border.png" alt="" />
+        <div>
+          <h1 class="marque-titre">POP CODE</h1>
+          <p class="marque-sous-titre">BACK-OFFICE</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-bouton actif">JEUX &amp; VIES</button>
+        <button class="menu-bouton">STATS JOUEURS</button>
+      </nav>
+
+      <div class="sidebar-bas">
+        <button class="bouton-gris bouton-ouvrir">
+          OUVRIR LE JEU
+          <img src="img/Container.png" alt="" />
+        </button>
+      </div>
+    </aside>
+
+    <main class="contenu">
+      <header class="entete-page">
+        <div>
+          <a class="retour" href="Jeu.html">
+            <img src="img/Text.png" alt="" />
+            RETOUR AUX JEUX
+          </a>
+          <h1 class="page-titre">Créer un nouveau jeu</h1>
+          <p class="page-texte">
+            Définissez le nom de l'édition, les règles de vies et les références
+            cachées dans la scène.
+          </p>
+        </div>
+        <div class="actions">
+          <button class="bouton-gris">ANNULER</button>
+          <button class="bouton-rose">CRÉER ET PUBLIER</button>
+        </div>
+      </header>
+
+      <section class="rangee">
+        <div class="carte carte-large">
+          <h2 class="carte-titre">Identité du jeu</h2>
+
+          <div class="deux-colonnes">
+            <div>
+              <label class="etiquette">NOM DU JEU</label>
+              <input
+                class="champ"
+                type="text"
+                value="POP CODE — Édition Frameworks"
+              />
+            </div>
+            <div>
+              <label class="etiquette">SLUG / IDENTIFIANT URL</label>
+              <input
+                class="champ champ-slug"
+                type="text"
+                value="pop-code-frameworks"
+              />
+            </div>
+          </div>
+
+          <div class="bloc">
+            <label class="etiquette">CONSIGNE AFFICHÉE À L'ACCUEIL</label>
+            <input
+              class="champ"
+              type="text"
+              value="Références de frameworks web à retrouver dans le studio"
+            />
+          </div>
+        </div>
+
+        <div class="carte carte-vies">
+          <h2 class="carte-titre">Règles de vies</h2>
+          <p class="carte-texte">Nombre initial de vies pour cette édition.</p>
+
+          <div class="compteur">
+            <button class="bouton-carre">-</button>
+            <div class="compteur-centre">
+              <p class="compteur-nombre">3</p>
+              <p class="compteur-texte">VIES</p>
+            </div>
+            <button class="bouton-carre">+</button>
+          </div>
+
+          <div class="case">
+            <input class="case-coche" type="checkbox" checked />
+            <label class="case-texte">Autoriser la sauvegarde locale</label>
+          </div>
+          <div class="case">
+            <input class="case-coche" type="checkbox" checked />
+            <label class="case-texte">Activer le bouton Recommencer</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="rangee">
+        <div class="carte carte-moitie">
+          <div class="carte-entete">
+            <div>
+              <h2 class="carte-titre">Image de la scène</h2>
+              <p class="carte-texte">
+                Cliquez sur la scène pour placer un repère visuel.
+              </p>
+            </div>
+            <button class="bouton-gris bouton-importer">
+              <img src="img/Text (1).png" alt="" />
+              IMPORTER
+            </button>
+          </div>
+          <img
+            class="apercu"
+            src="img/Aperçu de la scène du nouveau jeu.png"
+            alt=""
+          />
+        </div>
+
+        <div class="carte carte-moitie">
+          <div class="carte-entete">
+            <h2 class="carte-titre">Références à retrouver</h2>
+            <div class="compte">
+              <p>2</p>
+              <p>AJOUTÉES</p>
+            </div>
+          </div>
+
+          <div class="ligne-champs">
+            <input
+              class="champ champ-petit"
+              type="text"
+              placeholder="Nom (ex : React)"
+            />
+            <input
+              class="champ champ-petit mono"
+              type="text"
+              placeholder="Alias (ex : reactjs, jsx)"
+            />
+          </div>
+
+          <div class="ligne-champs">
+            <input
+              class="champ champ-petit"
+              type="text"
+              placeholder="Indice visuel (ex : Sticker sur l'ordinateur)"
+            />
+            <button class="bouton-cyan">+ AJOUTER</button>
+          </div>
+
+          <table class="tableau">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th class="col-nom">NOM</th>
+                <th class="col-alias">ALIAS</th>
+                <th>INDICE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-num">01</td>
+                <td class="td-nom">React</td>
+                <td class="td-alias">react, reactjs</td>
+                <td>Écran du PC central</td>
+              </tr>
+              <tr>
+                <td class="td-num">02</td>
+                <td class="td-nom">Tailwind CSS</td>
+                <td class="td-alias">tailwind, tw</td>
+                <td>Boîte à pizza au sol</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+>>>>>>> 313baa9a2acca50e1f1f0b4042d44ccaa4004deb
